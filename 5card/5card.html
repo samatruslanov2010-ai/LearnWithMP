@@ -1,0 +1,1807 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Light / Dark Themes — CSS LAB</title>
+
+<style>
+
+/* =================================
+   1. LIGHT THEME — DEFAULT
+================================= */
+
+:root {
+    --bg: #f4f5fb;
+    --surface: #ffffff;
+    --surface-2: #eceefa;
+
+    --text: #20243a;
+    --muted: #747b96;
+
+    --primary: #7665e8;
+    --secondary: #e6a82e;
+
+    --border: #e1e3f0;
+    --shadow: 0 12px 35px rgba(35, 39, 75, 0.08);
+
+    --radius: 18px;
+    --spacing: 24px;
+
+    --header-bg: rgba(244, 245, 251, 0.88);
+}
+
+/* =================================
+   2. DARK THEME
+================================= */
+
+[data-theme="dark"] {
+    --bg: #0d1120;
+    --surface: #171e32;
+    --surface-2: #202a43;
+
+    --text: #f0f1ff;
+    --muted: #9ba5c2;
+
+    --primary: #a194ff;
+    --secondary: #ffd166;
+
+    --border: #2a3550;
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+
+    --header-bg: rgba(13, 17, 32, 0.88);
+}
+
+/* =================================
+   3. RESET & GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =================================
+   4. HEADER
+================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: var(--header-bg);
+    backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 17px 25px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.back-link {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* =================================
+   5. THEME BUTTON
+================================= */
+
+.theme-button {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+
+    padding: 9px 14px;
+    border-radius: 10px;
+
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: 0.3s;
+}
+
+.theme-button:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* =================================
+   6. HERO
+================================= */
+
+.hero {
+    max-width: 1200px;
+    margin: auto;
+    padding: 100px 25px 85px;
+
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.label {
+    display: inline-block;
+    padding: 7px 14px;
+
+    border: 1px solid var(--border);
+    border-radius: 30px;
+
+    color: var(--primary);
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 21px;
+
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+
+    transition: 0.3s;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: var(--surface);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* HERO VISUAL */
+
+.hero-visual {
+    min-height: 350px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+}
+
+.theme-orbit {
+    width: 280px;
+    height: 280px;
+
+    border-radius: 50%;
+    position: relative;
+
+    background: linear-gradient(
+        135deg,
+        #f8d979 0%,
+        #f5b94f 48%,
+        #7161e8 49%,
+        #272b63 100%
+    );
+
+    box-shadow: 0 25px 80px rgba(118, 101, 232, 0.18);
+    animation: float 5s ease-in-out infinite;
+}
+
+.theme-orbit::before {
+    content: "";
+    position: absolute;
+
+    width: 105px;
+    height: 105px;
+
+    border-radius: 50%;
+    background: var(--bg);
+
+    top: 45px;
+    right: 40px;
+
+    transition: background 0.3s;
+}
+
+.theme-orbit::after {
+    content: "☀";
+    position: absolute;
+
+    color: #fff1a6;
+    font-size: 38px;
+
+    left: 55px;
+    bottom: 48px;
+}
+
+.orbit-label {
+    position: absolute;
+    right: 0;
+    bottom: 25px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 12px 17px;
+    box-shadow: var(--shadow);
+
+    font-size: 12px;
+    color: var(--muted);
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-13px);
+    }
+}
+
+/* =================================
+   7. GENERAL SECTIONS
+================================= */
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 75px 25px;
+}
+
+.section-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin-bottom: 17px;
+}
+
+.section-desc {
+    max-width: 760px;
+    color: var(--muted);
+    margin-bottom: 35px;
+    font-size: 15px;
+}
+
+/* =================================
+   8. CARDS
+================================= */
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 27px;
+
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 13px;
+    background: var(--surface-2);
+
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =================================
+   9. THEME COMPARISON
+================================= */
+
+.theme-comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.comparison-card {
+    border-radius: 18px;
+    padding: 25px;
+    min-height: 220px;
+}
+
+.light-preview {
+    background: #f1f2fa;
+    color: #222640;
+}
+
+.dark-preview {
+    background: #151d32;
+    color: #f2f3ff;
+}
+
+.comparison-card h3 {
+    margin-bottom: 12px;
+}
+
+.comparison-card p {
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.preview-button {
+    margin-top: 20px;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #7665e8;
+    color: white;
+    font-weight: 700;
+}
+
+/* =================================
+   10. CODE
+================================= */
+
+.code-box {
+    background: #0b1020;
+    border: 1px solid #2a3550;
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 22px 0;
+}
+
+.code-heading {
+    padding: 12px 18px;
+    background: #171e32;
+    color: #aab5d0;
+    font-size: 12px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.copy-btn {
+    background: transparent;
+    border: 1px solid #394563;
+    color: #a194ff;
+
+    padding: 5px 10px;
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+.copy-btn:hover {
+    background: #252e49;
+}
+
+.code-box pre {
+    padding: 22px;
+    overflow-x: auto;
+
+    color: #d8ddf0;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.code-purple {
+    color: #b9aaff;
+}
+
+.code-yellow {
+    color: #ffd166;
+}
+
+.code-green {
+    color: #85e4bc;
+}
+
+/* =================================
+   11. INTERACTIVE DEMO
+================================= */
+
+.demo-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 22px;
+}
+
+.demo-controls {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+}
+
+.demo-controls h3 {
+    margin-bottom: 20px;
+}
+
+.demo-choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    margin-bottom: 12px;
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.demo-choice:hover {
+    border-color: var(--primary);
+}
+
+.demo-choice.active {
+    border-color: var(--primary);
+    background: var(--surface-2);
+}
+
+.choice-icon {
+    font-size: 23px;
+}
+
+.demo-choice strong {
+    display: block;
+    font-size: 14px;
+}
+
+.demo-choice small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.demo-screen {
+    min-height: 360px;
+
+    border-radius: var(--radius);
+    padding: 25px;
+
+    background: #f0f2fa;
+    color: #252941;
+
+    transition: 0.35s;
+}
+
+.demo-screen.dark {
+    background: #111a2e;
+    color: #f2f3ff;
+}
+
+.demo-screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.demo-screen-logo {
+    font-weight: 900;
+    font-size: 15px;
+}
+
+.demo-screen-tag {
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: rgba(118, 101, 232, 0.15);
+    color: #7665e8;
+    font-size: 11px;
+}
+
+.demo-screen h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.demo-screen p {
+    opacity: 0.7;
+    font-size: 13px;
+    max-width: 400px;
+}
+
+.demo-screen-card {
+    margin-top: 25px;
+    padding: 18px;
+    border-radius: 12px;
+
+    background: rgba(255,255,255,0.75);
+    color: #252941;
+}
+
+.demo-screen.dark .demo-screen-card {
+    background: #202a43;
+    color: #f2f3ff;
+}
+
+.demo-screen-card strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.demo-screen-card span {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* =================================
+   12. PRACTICE
+================================= */
+
+.task-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 15px;
+}
+
+.task-card h3 {
+    margin-bottom: 10px;
+}
+
+.task-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.task-card code {
+    color: var(--primary);
+    background: var(--surface-2);
+    padding: 3px 6px;
+    border-radius: 5px;
+}
+
+/* =================================
+   13. SUMMARY
+================================= */
+
+.summary {
+    padding: 35px;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(118, 101, 232, 0.12),
+        rgba(230, 168, 46, 0.09)
+    );
+
+    border: 1px solid var(--border);
+}
+
+.summary ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.summary li {
+    color: var(--muted);
+    margin: 11px 0;
+}
+
+.summary li::before {
+    content: "✦";
+    color: var(--primary);
+    margin-right: 12px;
+}
+
+/* =================================
+   14. FOOTER
+================================= */
+
+footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 35px 20px;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer span {
+    color: var(--primary);
+}
+
+/* =================================
+   15. RESPONSIVE
+================================= */
+
+@media (max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 65px;
+    }
+
+    .hero-visual {
+        min-height: 300px;
+    }
+
+    .grid-3 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .demo-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .grid-2,
+    .grid-3,
+    .theme-comparison {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 55px 20px;
+    }
+
+    .container {
+        padding: 55px 20px;
+    }
+
+    .navbar {
+        padding: 15px 18px;
+    }
+
+    .theme-orbit {
+        width: 220px;
+        height: 220px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =================================
+     HEADER
+================================= -->
+
+<header>
+    <nav class="navbar">
+
+        <div class="logo">
+            CSS<span>_LAB</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#theory">Теория</a>
+            <a href="#methods">Ыкмалар</a>
+            <a href="#practice">Практика</a>
+            <a href="#advantages">Артыкчылыктар</a>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:15px;">
+            <button class="theme-button" id="themeButton" onclick="toggleTheme()">
+                ☀ Light
+            </button>
+
+            <a href="../index.html" class="back-link">
+                ← Башкы бет
+            </a>
+        </div>
+
+    </nav>
+</header>
+
+
+<!-- =================================
+     HERO
+================================= -->
+
+<section class="hero">
+
+    <div>
+
+        <div class="label">
+            05 / COLOR & INTERFACE
+        </div>
+
+        <h1>
+            Light / Dark <span>Themes</span>
+        </h1>
+
+        <p>
+            Жарык жана караңгы темалар — веб-сайттын көрүнүшүн
+            колдонуучунун каалоосуна ылайык өзгөртүүгө мүмкүндүк
+            берген дизайн ыкмасы. CSS өзгөрмөлөрү жана JavaScript
+            аркылуу бир интерфейсти эки башка көрүнүштө башкарууга болот.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#theory" class="btn btn-primary">
+                Үйрөнүүнү баштоо →
+            </a>
+
+            <a href="#practice" class="btn btn-outline">
+                Практика көрүү
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="theme-orbit"></div>
+
+        <div class="orbit-label">
+            ☀ Light Mode &nbsp; / &nbsp; ☾ Dark Mode
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     THEORY
+================================= -->
+
+<section class="container" id="theory">
+
+    <div class="section-label">
+        01 — INTRODUCTION
+    </div>
+
+    <h2 class="section-title">
+        Light / Dark Theme деген эмне?
+    </h2>
+
+    <p class="section-desc">
+        Theme — бул веб-сайттын жалпы визуалдык көрүнүшүн аныктаган
+        стилдердин жыйындысы. Ал фонду, тексттин түсүн, карточкаларды,
+        кнопкаларды, чектерди жана башка интерфейс элементтерин камтыйт.
+    </p>
+
+    <div class="grid-2">
+
+        <div class="card">
+
+            <div class="card-icon">☀️</div>
+
+            <h3>Light Mode — Жарык тема</h3>
+
+            <p>
+                Бул режимде негизинен ачык фон, кара түстөгү текст
+                жана жумшак көлөкөлөр колдонулат. Мындай көрүнүш
+                жарык чөйрөдө сайтты окууга ыңгайлуу кылышы мүмкүн.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon">🌙</div>
+
+            <h3>Dark Mode — Караңгы тема</h3>
+
+            <p>
+                Бул режимде кара же кочкул фон, ачык текст жана
+                контрасттуу элементтер колдонулат. Ал караңгы
+                чөйрөдө интерфейсти колдонууга ыңгайлуу болушу мүмкүн.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div style="margin-top:35px;">
+
+        <h3 style="margin-bottom:18px;">
+            Эки теманын визуалдык айырмасы
+        </h3>
+
+        <div class="theme-comparison">
+
+            <div class="comparison-card light-preview">
+
+                <h3>☀ Light Interface</h3>
+
+                <p>
+                    Ачык фон, кара текст жана жумшак түстөр.
+                    Жөнөкөй жана таза визуалдык көрүнүш.
+                </p>
+
+                <button class="preview-button">
+                    Button
+                </button>
+
+            </div>
+
+            <div class="comparison-card dark-preview">
+
+                <h3>☾ Dark Interface</h3>
+
+                <p>
+                    Кочкул фон, ачык текст жана контрасттуу
+                    элементтер. Башкача визуалдык атмосфера.
+                </p>
+
+                <button class="preview-button">
+                    Button
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     HOW IT WORKS
+================================= -->
+
+<section class="container">
+
+    <div class="section-label">
+        02 — HOW IT WORKS
+    </div>
+
+    <h2 class="section-title">
+        Темалар кантип иштейт?
+    </h2>
+
+    <p class="section-desc">
+        Сайттын темасын өзгөртүү үчүн бардык элементтердин
+        CSS кодун өзүнчө жаңыртуунун кереги жок. Анын ордуна
+        CSS Custom Properties колдонулат.
+    </p>
+
+    <div class="code-box">
+
+        <div class="code-heading">
+            <span>CSS — Темалардын негизги түзүлүшү</span>
+            <button class="copy-btn" onclick="copyCode(this)">
+                Көчүрүү
+            </button>
+        </div>
+
+        <pre><code>:root {
+    --bg: #ffffff;
+    --text: #20243a;
+    --surface: #f0f1f8;
+}
+
+[data-theme="dark"] {
+    --bg: #0d1120;
+    --text: #ffffff;
+    --surface: #171e32;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.card {
+    background: var(--surface);
+}</code></pre>
+
+    </div>
+
+    <p class="section-desc">
+        Бул мисалда :root жарык теманын маанилерин сактайт.
+        Ал эми data-theme="dark" атрибуту бар элементте
+        ошол эле өзгөрмөлөрдүн маанилери караңгы темага алмашат.
+    </p>
+
+    <div class="grid-3">
+
+        <div class="card">
+
+            <div class="card-icon">①</div>
+
+            <h3>:root</h3>
+
+            <p>
+                Демейки теманын өзгөрмөлөрү ушул жерде аныкталат.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon">②</div>
+
+            <h3>data-theme</h3>
+
+            <p>
+                HTML элементине тема жөнүндө маалымат берет.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon">③</div>
+
+            <h3>var()</h3>
+
+            <p>
+                Учурдагы темадагы өзгөрмөнүн маанисин колдонот.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     METHODS
+================================= -->
+
+<section class="container" id="methods">
+
+    <div class="section-label">
+        03 — IMPLEMENTATION
+    </div>
+
+    <h2 class="section-title">
+        Темаларды түзүүнүн негизги кадамдары
+    </h2>
+
+    <p class="section-desc">
+        Толук иштеген тема алмаштыруу системасы үчүн үч негизги
+        бөлүк керек: CSS өзгөрмөлөрү, HTML башкаруу элементи
+        жана JavaScript логикасы.
+    </p>
+
+    <div class="card" style="margin-bottom:20px;">
+
+        <div class="card-icon">🎨</div>
+
+        <h3>1. CSS — темалардын стилдерин түзүү</h3>
+
+        <p>
+            Алгач жарык жана караңгы режим үчүн ар башка
+            өзгөрмөлөрдү аныктайбыз.
+        </p>
+
+        <div class="code-box">
+
+            <div class="code-heading">
+                <span>CSS</span>
+                <button class="copy-btn" onclick="copyCode(this)">
+                    Көчүрүү
+                </button>
+            </div>
+
+            <pre><code>:root {
+    --bg: #ffffff;
+    --text: #222222;
+}
+
+[data-theme="dark"] {
+    --bg: #111827;
+    --text: #ffffff;
+}</code></pre>
+
+        </div>
+
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+
+        <div class="card-icon">🔘</div>
+
+        <h3>2. HTML — тема алмаштыруучу кнопка</h3>
+
+        <p>
+            Колдонуучу теманы өзгөртө алышы үчүн кнопка түзөбүз.
+        </p>
+
+        <div class="code-box">
+
+            <div class="code-heading">
+                <span>HTML</span>
+                <button class="copy-btn" onclick="copyCode(this)">
+                    Көчүрүү
+                </button>
+            </div>
+
+            <pre><code>&lt;button onclick="toggleTheme()"&gt;
+    Теманы алмаштыруу
+&lt;/button&gt;</code></pre>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-icon">⚙️</div>
+
+        <h3>3. JavaScript — теманы өзгөртүү</h3>
+
+        <p>
+            JavaScript HTML элементине жаңы тема атрибутун
+            орнотуп, CSS өзгөрмөлөрүнүн жаңыланышына шарт түзөт.
+        </p>
+
+        <div class="code-box">
+
+            <div class="code-heading">
+                <span>JavaScript</span>
+                <button class="copy-btn" onclick="copyCode(this)">
+                    Көчүрүү
+                </button>
+            </div>
+
+            <pre><code>function toggleTheme() {
+    const currentTheme =
+        document.documentElement.getAttribute("data-theme");
+
+    const newTheme =
+        currentTheme === "dark" ? "light" : "dark";
+
+    document.documentElement.setAttribute(
+        "data-theme",
+        newTheme
+    );
+}</code></pre>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     INTERACTIVE PRACTICE
+================================= -->
+
+<section class="container" id="practice">
+
+    <div class="section-label">
+        04 — INTERACTIVE PRACTICE
+    </div>
+
+    <h2 class="section-title">
+        Темаларды өзүңүз алмаштырып көрүңүз
+    </h2>
+
+    <p class="section-desc">
+        Төмөнкү интерфейсте Light жана Dark режимдерин тандаңыз.
+        Сайттын көрүнүшү өзгөргөнүн байкаңыз.
+    </p>
+
+    <div class="demo-layout">
+
+        <div class="demo-controls">
+
+            <h3>Theme Controller</h3>
+
+            <div class="demo-choice active" id="lightChoice"
+                 onclick="setDemoTheme('light')">
+
+                <div class="choice-icon">☀️</div>
+
+                <div>
+                    <strong>Light Mode</strong>
+                    <small>Жарык интерфейс</small>
+                </div>
+
+            </div>
+
+            <div class="demo-choice" id="darkChoice"
+                 onclick="setDemoTheme('dark')">
+
+                <div class="choice-icon">🌙</div>
+
+                <div>
+                    <strong>Dark Mode</strong>
+                    <small>Караңгы интерфейс</small>
+                </div>
+
+            </div>
+
+            <p style="font-size:12px; color:var(--muted); margin-top:20px;">
+                Бул демонстрация негизги сайттын темасына
+                таасир этпейт.
+            </p>
+
+        </div>
+
+
+        <div class="demo-screen" id="demoScreen">
+
+            <div class="demo-screen-header">
+
+                <div class="demo-screen-logo">
+                    MY WEBSITE
+                </div>
+
+                <div class="demo-screen-tag" id="demoTag">
+                    LIGHT MODE
+                </div>
+
+            </div>
+
+            <h3>Welcome to my website</h3>
+
+            <p>
+                Бул кичинекей интерфейс теманын өзгөрүшүнө
+                жараша өзүнүн фонун жана текстин өзгөртөт.
+            </p>
+
+            <div class="demo-screen-card">
+
+                <strong>Interface Preview</strong>
+
+                <span>
+                    CSS Variables менен башкарылган карточка.
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     LOCAL STORAGE
+================================= -->
+
+<section class="container">
+
+    <div class="section-label">
+        05 — LOCAL STORAGE
+    </div>
+
+    <h2 class="section-title">
+        Тандалган теманы кантип сактайбыз?
+    </h2>
+
+    <p class="section-desc">
+        Эгер колдонуучу Dark Mode тандап, баракчаны жаап кайра
+        ачса, сайт ошол эле темада калышын каалайбыз. Бул үчүн
+        JavaScript'теги localStorage колдонулат.
+    </p>
+
+    <div class="grid-2">
+
+        <div class="card">
+
+            <div class="card-icon">💾</div>
+
+            <h3>localStorage деген эмне?</h3>
+
+            <p>
+                Браузерде маалыматты сактоочу механизм.
+                Сакталган маалымат баракча жаңыртылганда да,
+                браузер жабылып кайра ачылганда да сакталып калат.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon">🔄</div>
+
+            <h3>Эмне үчүн керек?</h3>
+
+            <p>
+                Колдонуучунун тандоосун эстеп калууга жардам берет.
+                Мисалы, анын акыркы тандаган Light же Dark
+                режимин сактоого болот.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="code-box">
+
+        <div class="code-heading">
+            <span>JavaScript — Теманы сактоо</span>
+
+            <button class="copy-btn" onclick="copyCode(this)">
+                Көчүрүү
+            </button>
+        </div>
+
+        <pre><code>// Теманы өзгөртүү
+function toggleTheme() {
+
+    const currentTheme =
+        document.documentElement.getAttribute("data-theme");
+
+    const newTheme =
+        currentTheme === "dark" ? "light" : "dark";
+
+    document.documentElement.setAttribute(
+        "data-theme",
+        newTheme
+    );
+
+    // Тандалган теманы сактоо
+    localStorage.setItem("theme", newTheme);
+}
+
+
+// Сакталган теманы алуу
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme) {
+    document.documentElement.setAttribute(
+        "data-theme",
+        savedTheme
+    );
+}</code></pre>
+
+    </div>
+
+    <p class="section-desc">
+        Бул коддо setItem() теманы сактайт, ал эми getItem()
+        мурда сакталган теманы кайра окуйт.
+    </p>
+
+</section>
+
+
+<!-- =================================
+     SYSTEM PREFERENCE
+================================= -->
+
+<section class="container">
+
+    <div class="section-label">
+        06 — SYSTEM PREFERENCE
+    </div>
+
+    <h2 class="section-title">
+        Колдонуучунун системалык темасын аныктоо
+    </h2>
+
+    <p class="section-desc">
+        Көпчүлүк түзмөктөрдө колдонуучу операциялык системанын
+        жөндөөлөрүнөн жарык же караңгы режимди тандай алат.
+        Веб-сайт ошол тандоону автоматтык түрдө аныктай алат.
+    </p>
+
+    <div class="code-box">
+
+        <div class="code-heading">
+            <span>CSS — prefers-color-scheme</span>
+
+            <button class="copy-btn" onclick="copyCode(this)">
+                Көчүрүү
+            </button>
+        </div>
+
+        <pre><code>/* Системада Dark Mode тандалса */
+
+@media (prefers-color-scheme: dark) {
+
+    :root {
+        --bg: #0d1120;
+        --text: #ffffff;
+    }
+
+}</code></pre>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-icon">🖥️</div>
+
+        <h3>prefers-color-scheme эмне кылат?</h3>
+
+        <p>
+            Бул CSS медиа шарты түзмөктүн системалык темасын
+            текшерет. Эгер колдонуучу түзмөгүндө Dark Mode
+            колдонсо, сайтка караңгы стилдерди берүүгө болот.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     ADVANTAGES
+================================= -->
+
+<section class="container" id="advantages">
+
+    <div class="section-label">
+        07 — ADVANTAGES & UX
+    </div>
+
+    <h2 class="section-title">
+        Темаларды колдонуунун артыкчылыктары
+    </h2>
+
+    <div class="grid-2">
+
+        <div class="card">
+
+            <div class="card-icon">👤</div>
+
+            <h3>Колдонуучуга ыңгайлуулук</h3>
+
+            <p>
+                Колдонуучу өзүнө ылайыктуу визуалдык режимди
+                тандай алат.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon">👁️</div>
+
+            <h3>Окууга ыңгайлуулук</h3>
+
+            <p>
+                Туура тандалган фон жана текст түстөрү
+                маалыматты кабыл алууну жеңилдетет.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon">⚡</div>
+
+            <h3>Бирдиктүү башкаруу</h3>
+
+            <p>
+                CSS өзгөрмөлөрү аркылуу көптөгөн элементтердин
+                түсүн бир учурда өзгөртүүгө болот.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon">🎯</div>
+
+            <h3>UX сапаты</h3>
+
+            <p>
+                Тандоо мүмкүнчүлүгү интерфейсти колдонуучунун
+                муктаждыгына ылайыкташтырууга жардам берет.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="card" style="margin-top:25px;">
+
+        <h3>Эске алуу керек болгон нерселер</h3>
+
+        <p style="margin-top:12px;">
+            Dark Mode түзүүдө жөн гана фонду кара кылуу жетишсиз.
+            Текст менен фон ортосунда жетиштүү контраст болушу керек.
+            Кнопкалар, шилтемелер, формалар жана сүрөттөр да эки
+            темада туура көрүнүшү зарыл.
+        </p>
+
+        <p style="margin-top:12px;">
+            Ошондой эле теманы алмаштыруучу кнопканын эмне кыларын
+            колдонуучу түшүнө алышы керек. Түс менен гана эмес,
+            текст же иконка аркылуу да айырманы көрсөтүү пайдалуу.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     PRACTICAL TASK
+================================= -->
+
+<section class="container">
+
+    <div class="section-label">
+        08 — YOUR TASK
+    </div>
+
+    <h2 class="section-title">
+        Практикалык тапшырма
+    </h2>
+
+    <p class="section-desc">
+        Төмөнкү тапшырмаларды аткарып, Light / Dark темаларын
+        өз алдынча түзүп көрүңүз.
+    </p>
+
+    <div class="task-card">
+
+        <h3>01. CSS өзгөрмөлөрүн түзүү</h3>
+
+        <p>
+            :root ичинде жарык теманын фон, текст жана карточка
+            түстөрүн аныктаңыз.
+        </p>
+
+    </div>
+
+    <div class="task-card">
+
+        <h3>02. Dark Mode кошуу</h3>
+
+        <p>
+            [data-theme="dark"] селекторун түзүп, өзгөрмөлөрдүн
+            маанилерин караңгы темага ылайык жаңыртыңыз.
+        </p>
+
+    </div>
+
+    <div class="task-card">
+
+        <h3>03. Тема алмаштыруучу кнопка</h3>
+
+        <p>
+            HTML кнопкасын түзүп, JavaScript аркылуу
+            теманы алмаштырууну ишке ашырыңыз.
+        </p>
+
+    </div>
+
+    <div class="task-card">
+
+        <h3>04. localStorage колдонуу</h3>
+
+        <p>
+            Колдонуучунун тандоосун сактап, баракча кайра
+            ачылганда ошол теманы көрсөтүңүз.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     SUMMARY
+================================= -->
+
+<section class="container">
+
+    <div class="section-label">
+        09 — SUMMARY
+    </div>
+
+    <h2 class="section-title">
+        Эмнелерди үйрөндүк?
+    </h2>
+
+    <div class="summary">
+
+        <h3>Light / Dark Themes негизги түшүнүктөрү</h3>
+
+        <ul>
+            <li>Light Mode — жарык түстөргө негизделген тема.</li>
+
+            <li>Dark Mode — караңгы түстөргө негизделген тема.</li>
+
+            <li>CSS Custom Properties темалардын стилдерин башкарууга жардам берет.</li>
+
+            <li>:root демейки өзгөрмөлөрдү аныктоо үчүн колдонулат.</li>
+
+            <li>data-theme атрибуту аркылуу теманы тандоого болот.</li>
+
+            <li>JavaScript теманы алмаштырууну ишке ашырат.</li>
+
+            <li>localStorage тандалган теманы сактайт.</li>
+
+            <li>prefers-color-scheme түзмөктүн системалык темасын аныктайт.</li>
+        </ul>
+
+    </div>
+
+    <div style="display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; margin-top:35px;">
+
+        <a href="../custom-properties/custom-properties.html"
+           class="btn btn-outline">
+            ← Мурунку тема
+        </a>
+
+        <a href="../index.html"
+           class="btn btn-primary">
+            Башкы бетке кайтуу →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     FOOTER
+================================= -->
+
+<footer>
+
+    <p>
+        CSS<span>_LAB</span> — CSS билимдерин практика аркылуу үйрөнүү
+    </p>
+
+    <p style="margin-top:8px;">
+        05 / Light & Dark Themes
+    </p>
+
+</footer>
+
+
+<!-- =================================
+     JAVASCRIPT
+================================= -->
+
+<script>
+
+/* =================================
+   1. НЕГИЗГИ ТЕМАНЫ АЛМАШТЫРУУ
+================================= */
+
+const themeButton = document.getElementById("themeButton");
+
+function applyTheme(theme) {
+
+    document.documentElement.setAttribute("data-theme", theme);
+
+    localStorage.setItem("site-theme", theme);
+
+    themeButton.textContent =
+        theme === "dark" ? "☾ Dark" : "☀ Light";
+}
+
+
+/* =================================
+   2. КНОПКАНЫ БАСУУ
+================================= */
+
+function toggleTheme() {
+
+    const currentTheme =
+        document.documentElement.getAttribute("data-theme") || "light";
+
+    const newTheme =
+        currentTheme === "dark" ? "light" : "dark";
+
+    applyTheme(newTheme);
+}
+
+
+/* =================================
+   3. МУРУНКУ ТЕМАНЫ ЖҮКТӨӨ
+================================= */
+
+const savedTheme = localStorage.getItem("site-theme");
+
+const systemPrefersDark =
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+const initialTheme =
+    savedTheme || (systemPrefersDark ? "dark" : "light");
+
+applyTheme(initialTheme);
+
+
+/* =================================
+   4. ИНТЕРАКТИВДҮҮ ДЕМО
+================================= */
+
+const demoScreen = document.getElementById("demoScreen");
+
+const lightChoice = document.getElementById("lightChoice");
+const darkChoice = document.getElementById("darkChoice");
+
+const demoTag = document.getElementById("demoTag");
+
+function setDemoTheme(theme) {
+
+    if (theme === "dark") {
+
+        demoScreen.classList.add("dark");
+
+        darkChoice.classList.add("active");
+        lightChoice.classList.remove("active");
+
+        demoTag.textContent = "DARK MODE";
+
+    } else {
+
+        demoScreen.classList.remove("dark");
+
+        lightChoice.classList.add("active");
+        darkChoice.classList.remove("active");
+
+        demoTag.textContent = "LIGHT MODE";
+
+    }
+
+}
+
+
+/* =================================
+   5. КОДДУ КӨЧҮРҮҮ
+================================= */
+
+function copyCode(button) {
+
+    const code =
+        button.parentElement.nextElementSibling.innerText;
+
+    navigator.clipboard.writeText(code);
+
+    button.textContent = "Көчүрүлдү ✓";
+
+    setTimeout(() => {
+
+        button.textContent = "Көчүрүү";
+
+    }, 1500);
+
+}
+
+</script>
+
+</body>
+</html>

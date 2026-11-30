@@ -1,0 +1,1254 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Анимациялар — CSS.LAB</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #faf6f8;
+    --surface: #ffffff;
+    --text: #30252e;
+    --muted: #978b94;
+    --accent: #e778a0;
+    --accent-dark: #ca5681;
+    --accent-light: #fce9f0;
+    --border: #f0e6eb;
+    --radius: 20px;
+    --shadow: 0 8px 30px rgba(80,35,55,.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255,255,255,.92);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.back {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.back:hover {
+    color: var(--accent-dark);
+}
+
+/* HERO */
+
+.hero {
+    padding: 85px 8%;
+    background: linear-gradient(120deg,#fce9f0,#fff5f8 65%,#ffffff);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(231,120,160,.2);
+    border-radius: 50%;
+}
+
+.hero::before {
+    width: 350px;
+    height: 350px;
+    right: 7%;
+    top: -130px;
+    box-shadow: 0 0 0 40px rgba(231,120,160,.04),
+                0 0 0 80px rgba(231,120,160,.03);
+}
+
+.hero::after {
+    width: 100px;
+    height: 100px;
+    right: 23%;
+    bottom: -55px;
+}
+
+.hero-content {
+    max-width: 1100px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.label {
+    color: var(--accent-dark);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(42px,6vw,72px);
+    line-height: 1.1;
+    letter-spacing: -4px;
+    margin: 23px 0;
+}
+
+.hero h1 span {
+    color: var(--accent-dark);
+}
+
+.hero p {
+    max-width: 620px;
+    color: #8f8189;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.hero-info {
+    display: flex;
+    gap: 35px;
+    margin-top: 35px;
+}
+
+.info-item {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.info-item strong {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* MAIN */
+
+main {
+    max-width: 1100px;
+    padding: 65px 25px;
+    margin: auto;
+}
+
+.section {
+    margin-bottom: 70px;
+    scroll-margin-top: 100px;
+}
+
+.section-label {
+    color: var(--accent-dark);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section h2 {
+    font-size: 29px;
+    letter-spacing: -1px;
+    margin: 10px 0 15px;
+}
+
+.section-intro {
+    max-width: 700px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* BOXES */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+}
+
+.box h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.box p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.box-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+/* CODE */
+
+.code {
+    background: #29232b;
+    color: #eae0e7;
+    padding: 23px;
+    border-radius: 15px;
+    margin-top: 20px;
+    overflow-x: auto;
+    font: 13px/2 Consolas,monospace;
+}
+
+.purple { color: #e9a7ff; }
+.green { color: #a9e6c0; }
+.yellow { color: #f5d68f; }
+.comment { color: #968b99; }
+
+/* ANIMATION DEMOS */
+
+.animation-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 20px;
+    margin-top: 16px;
+}
+
+.animation-card h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.animation-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.animation-stage {
+    min-height: 125px;
+    background: #fcf3f7;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.motion-box {
+    width: 55px;
+    height: 55px;
+    border-radius: 13px;
+    background: var(--accent);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* KEYFRAMES */
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-32px); }
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.35);
+        opacity: .6;
+    }
+}
+
+@keyframes colorChange {
+    0% { background: #e778a0; }
+    50% { background: #9a78e7; }
+    100% { background: #e778a0; }
+}
+
+@keyframes slide {
+    from { transform: translateX(-80px); }
+    to { transform: translateX(80px); }
+}
+
+.bounce-animation {
+    animation: bounce .7s ease-in-out infinite alternate;
+}
+
+.rotate-animation {
+    animation: rotate 2s linear infinite;
+}
+
+.pulse-animation {
+    animation: pulse 1.2s ease-in-out infinite;
+}
+
+.color-animation {
+    animation: colorChange 3s ease-in-out infinite;
+}
+
+.slide-animation {
+    animation: slide 1.5s ease-in-out infinite alternate;
+}
+
+/* PROPERTY LIST */
+
+.property {
+    display: flex;
+    gap: 20px;
+    padding: 21px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.property:last-child {
+    border: none;
+}
+
+.property-name {
+    flex: 0 0 190px;
+    color: var(--accent-dark);
+    font: 700 13px Consolas,monospace;
+}
+
+.property-description {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* PLAYGROUND */
+
+.playground {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    margin-top: 25px;
+    box-shadow: var(--shadow);
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.control label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.control select,
+.control input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff8fb;
+    color: var(--text);
+    font-family: inherit;
+    outline: none;
+}
+
+.control select:focus {
+    border-color: var(--accent);
+}
+
+.animation-playground {
+    min-height: 210px;
+    border: 2px dashed #e8b2c8;
+    border-radius: 14px;
+    background: #fff8fb;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.playground-box {
+    width: 65px;
+    height: 65px;
+    border-radius: 15px;
+    background: var(--accent);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.play-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.action-btn {
+    border: none;
+    border-radius: 9px;
+    padding: 11px 17px;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.action-btn:hover {
+    background: var(--accent-dark);
+    color: white;
+}
+
+.demo-code {
+    background: #29232b;
+    color: #eae0e7;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 18px;
+    font: 12px/2 Consolas,monospace;
+    overflow-x: auto;
+}
+
+/* EXAMPLES */
+
+.example {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.example h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.example p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.hover-demo {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    background: #fcf3f7;
+    border-radius: 10px;
+}
+
+.hover-button {
+    padding: 12px 23px;
+    border-radius: 9px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .3s, background .3s, box-shadow .3s;
+}
+
+.hover-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    background: #ca5681;
+    box-shadow: 0 10px 20px rgba(202,86,129,.25);
+}
+
+/* FOOTER */
+
+footer {
+    background: #29232b;
+    color: white;
+    padding: 35px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer p {
+    color: #b7aab4;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:650px) {
+    header {
+        padding: 0 20px;
+    }
+
+    .hero {
+        padding: 65px 25px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    main {
+        padding: 45px 18px;
+    }
+
+    .grid,
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .property {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .property-name {
+        flex: auto;
+    }
+
+    .hero-info {
+        gap: 18px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CSS<span>.</span>LAB</div>
+    <a href="../index.html" class="back">← Башкы бетке кайтуу</a>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="label">03 / 07 — MOTION DESIGN</span>
+
+        <h1>CSS <span>Анимациялар</span></h1>
+
+        <p>
+            CSS аркылуу веб-баракчадагы элементтерге кыймыл,
+            өткөөлдөр жана визуалдык эффекттерди кошууну үйрөн.
+            Жөнөкөй өзгөрүүлөрдөн тартып татаал анимацияларга
+            чейин өздөштүр.
+        </p>
+
+        <div class="hero-info">
+            <div class="info-item">
+                <strong>Тема 03</strong>
+                Animation
+            </div>
+            <div class="info-item">
+                <strong>Окуу деңгээли</strong>
+                Башталгыч — орто
+            </div>
+            <div class="info-item">
+                <strong>Практика</strong>
+                Интерактивдүү
+            </div>
+        </div>
+    </div>
+</section>
+
+<main>
+
+<!-- 01 INTRODUCTION -->
+
+<section class="section">
+    <span class="section-label">01 — INTRODUCTION</span>
+    <h2>CSS Анимация деген эмне?</h2>
+
+    <p class="section-intro">
+        CSS анимация — веб-баракчадагы элементтердин
+        көрүнүшүн жана абалын убакыттын өтүшү менен
+        өзгөртүү ыкмасы. Анын жардамы менен элементтер
+        жылып, чоңоюп, кичирейип, айланып же түсүн өзгөртө алат.
+    </p>
+
+    <div class="grid">
+        <div class="box">
+            <div class="box-icon">↗</div>
+            <h3>Кыймыл</h3>
+            <p>
+                Элементтерди экранда бир жерден экинчи жерге
+                жылдыруу.
+            </p>
+        </div>
+
+        <div class="box">
+            <div class="box-icon">◉</div>
+            <h3>Өзгөрүү</h3>
+            <p>
+                Өлчөмүн, түсүн, тунук деңгээлин жана башка
+                касиеттерин өзгөртүү.
+            </p>
+        </div>
+
+        <div class="box">
+            <div class="box-icon">⟳</div>
+            <h3>Айлануу</h3>
+            <p>
+                Элементтерге айлануу жана башка геометриялык
+                кыймылдарды берүү.
+            </p>
+        </div>
+
+        <div class="box">
+            <div class="box-icon">✦</div>
+            <h3>Визуалдык эффект</h3>
+            <p>
+                Сайтты жандуу жана колдонуучуга жагымдуу
+                кылып көрсөтүү.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 02 TRANSITION -->
+
+<section class="section">
+    <span class="section-label">02 — TRANSITION</span>
+    <h2>CSS Transition</h2>
+
+    <p class="section-intro">
+        Transition — элементтин бир абалдан экинчи абалга
+        акырындык менен өтүшүн камсыздайт. Мисалы,
+        кнопканын түсү чычканды алып келгенде дароо эмес,
+        акырын өзгөрөт.
+    </p>
+
+    <div class="example">
+        <h3>Кнопканын үстүнө чычканды алып кел</h3>
+        <p>Hover эффекти жана transition иштешин байка.</p>
+
+        <div class="hover-demo">
+            <button class="hover-button">Мени басып көр</button>
+        </div>
+    </div>
+
+    <div class="code">
+        .button {<br>
+        &nbsp;&nbsp;background: #e778a0;<br>
+        &nbsp;&nbsp;transition: <span class="yellow">.3s</span>;<br>
+        }<br><br>
+
+        .button:hover {<br>
+        &nbsp;&nbsp;background: #ca5681;<br>
+        &nbsp;&nbsp;transform: translateY(-5px);<br>
+        }
+    </div>
+
+    <div class="grid">
+        <div class="box">
+            <h3>transition-duration</h3>
+            <p>Өзгөрүү канча убакытка созуларын аныктайт.</p>
+        </div>
+
+        <div class="box">
+            <h3>transition-delay</h3>
+            <p>Өзгөрүү башталганга чейинки күтүү убактысы.</p>
+        </div>
+
+        <div class="box">
+            <h3>transition-property</h3>
+            <p>Кайсы CSS касиети өзгөрөрүн аныктайт.</p>
+        </div>
+
+        <div class="box">
+            <h3>transition-timing-function</h3>
+            <p>Кыймылдын ылдамдыгы убакыт боюнча кандай өзгөрөрүн аныктайт.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 03 TRANSFORM -->
+
+<section class="section">
+    <span class="section-label">03 — TRANSFORM</span>
+    <h2>CSS Transform</h2>
+
+    <p class="section-intro">
+        Transform — элементтин абалын, ордун, өлчөмүн
+        жана айлануу багытын өзгөртүүгө жардам берет.
+    </p>
+
+    <div class="grid">
+        <div class="box">
+            <div class="box-icon">↔</div>
+            <h3>translate()</h3>
+            <p>Элементти горизонталдык же вертикалдык жылдырат.</p>
+            <div class="code">transform: translate(20px, 10px);</div>
+        </div>
+
+        <div class="box">
+            <div class="box-icon">⟳</div>
+            <h3>rotate()</h3>
+            <p>Элементти белгилүү бир градуска айлантат.</p>
+            <div class="code">transform: rotate(45deg);</div>
+        </div>
+
+        <div class="box">
+            <div class="box-icon">↗</div>
+            <h3>scale()</h3>
+            <p>Элементтин өлчөмүн чоңойтот же кичирейтет.</p>
+            <div class="code">transform: scale(1.2);</div>
+        </div>
+
+        <div class="box">
+            <div class="box-icon">◇</div>
+            <h3>skew()</h3>
+            <p>Элементти кыйшайтып өзгөртөт.</p>
+            <div class="code">transform: skew(15deg);</div>
+        </div>
+    </div>
+</section>
+
+<!-- 04 KEYFRAMES -->
+
+<section class="section">
+    <span class="section-label">04 — KEYFRAMES</span>
+    <h2>@keyframes деген эмне?</h2>
+
+    <p class="section-intro">
+        @keyframes — анимациянын жүрүшүн этаптарга бөлүп
+        аныктоого мүмкүндүк берет. Баштапкы абалды,
+        ортодогу өзгөрүүлөрдү жана акыркы абалды көрсөтө алабыз.
+    </p>
+
+    <div class="code">
+        <span class="purple">@keyframes</span> myAnimation {<br>
+        &nbsp;&nbsp;<span class="yellow">0%</span> {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;transform: translateY(0);<br>
+        &nbsp;&nbsp;}<br><br>
+
+        &nbsp;&nbsp;<span class="yellow">50%</span> {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;transform: translateY(-40px);<br>
+        &nbsp;&nbsp;}<br><br>
+
+        &nbsp;&nbsp;<span class="yellow">100%</span> {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;transform: translateY(0);<br>
+        &nbsp;&nbsp;}<br>
+        }
+    </div>
+
+    <p class="section-intro" style="margin-top:20px;">
+        Бул мисалда элемент баштапкы ордунан жогору көтөрүлүп,
+        кайра өз ордуна келет.
+    </p>
+</section>
+
+<!-- 05 ANIMATION -->
+
+<section class="section">
+    <span class="section-label">05 — ANIMATION PROPERTIES</span>
+    <h2>Animation касиеттери</h2>
+
+    <p class="section-intro">
+        @keyframes менен түзүлгөн анимацияны иштетүү жана
+        башкаруу үчүн animation касиети колдонулат.
+    </p>
+
+    <div class="box" style="margin-top:25px;">
+
+        <div class="property">
+            <div class="property-name">animation-name</div>
+            <div class="property-description">
+                Кайсы @keyframes анимациясы колдонуларын аныктайт.
+            </div>
+        </div>
+
+        <div class="property">
+            <div class="property-name">animation-duration</div>
+            <div class="property-description">
+                Анимациянын бир жолу аткарылуу убактысын белгилейт.
+            </div>
+        </div>
+
+        <div class="property">
+            <div class="property-name">animation-delay</div>
+            <div class="property-description">
+                Анимация башталганга чейинки күтүү убактысы.
+            </div>
+        </div>
+
+        <div class="property">
+            <div class="property-name">animation-iteration-count</div>
+            <div class="property-description">
+                Анимация канча жолу кайталанарын аныктайт.
+                Мисалы: 1, 3, infinite.
+            </div>
+        </div>
+
+        <div class="property">
+            <div class="property-name">animation-direction</div>
+            <div class="property-description">
+                Анимациянын кайсы багытта аткарыларын аныктайт.
+                normal, reverse, alternate, alternate-reverse.
+            </div>
+        </div>
+
+        <div class="property">
+            <div class="property-name">animation-timing-function</div>
+            <div class="property-description">
+                Анимациянын ылдамдык өзгөрүүсүн башкарат.
+                ease, linear, ease-in, ease-out, ease-in-out.
+            </div>
+        </div>
+
+        <div class="property">
+            <div class="property-name">animation-fill-mode</div>
+            <div class="property-description">
+                Анимация башталганга чейин жана аяктагандан
+                кийин элементтин абалын аныктайт.
+            </div>
+        </div>
+
+    </div>
+
+    <div class="code">
+        .box {<br>
+        &nbsp;&nbsp;animation-name: myAnimation;<br>
+        &nbsp;&nbsp;animation-duration: 2s;<br>
+        &nbsp;&nbsp;animation-iteration-count: infinite;<br>
+        &nbsp;&nbsp;animation-direction: alternate;<br>
+        &nbsp;&nbsp;animation-timing-function: ease-in-out;<br>
+        }
+    </div>
+</section>
+
+<!-- 06 VISUAL EXAMPLES -->
+
+<section class="section">
+    <span class="section-label">06 — ANIMATION GALLERY</span>
+    <h2>Анимациялардын түрлөрү</h2>
+
+    <p class="section-intro">
+        Төмөндө CSS аркылуу түзүлгөн ар кандай кыймылдарды
+        көрүүгө болот. Ар бир мисал өз алдынча иштейт.
+    </p>
+
+    <div class="animation-card">
+        <h3>01. Bounce — Секирүү</h3>
+        <p>Элемент өйдө жана төмөн кыймылдайт.</p>
+        <div class="animation-stage">
+            <div class="motion-box bounce-animation">↓</div>
+        </div>
+    </div>
+
+    <div class="animation-card">
+        <h3>02. Rotate — Айлануу</h3>
+        <p>Элемент тынымсыз айланып турат.</p>
+        <div class="animation-stage">
+            <div class="motion-box rotate-animation">✳</div>
+        </div>
+    </div>
+
+    <div class="animation-card">
+        <h3>03. Pulse — Пульсация</h3>
+        <p>Элемент чоңоюп, кайра кичирейет.</p>
+        <div class="animation-stage">
+            <div class="motion-box pulse-animation">●</div>
+        </div>
+    </div>
+
+    <div class="animation-card">
+        <h3>04. Color Change — Түс өзгөртүү</h3>
+        <p>Элементтин түсү акырындык менен өзгөрөт.</p>
+        <div class="animation-stage">
+            <div class="motion-box color-animation">A</div>
+        </div>
+    </div>
+
+    <div class="animation-card">
+        <h3>05. Slide — Жылуу</h3>
+        <p>Элемент оңго жана солго жылат.</p>
+        <div class="animation-stage">
+            <div class="motion-box slide-animation">→</div>
+        </div>
+    </div>
+</section>
+
+<!-- 07 PLAYGROUND -->
+
+<section class="section" id="practice">
+    <span class="section-label">07 — INTERACTIVE PLAYGROUND</span>
+    <h2>Өз анимацияңды түз!</h2>
+
+    <p class="section-intro">
+        Төмөнкү параметрлерди өзгөртүп, ар кандай
+        анимацияларды сынап көр. Натыйжа дароо көрсөтүлөт.
+    </p>
+
+    <div class="playground">
+
+        <div class="controls">
+
+            <div class="control">
+                <label for="animationType">Анимация түрү</label>
+                <select id="animationType">
+                    <option value="bounce">Bounce</option>
+                    <option value="rotate">Rotate</option>
+                    <option value="pulse">Pulse</option>
+                    <option value="slide">Slide</option>
+                    <option value="color">Color Change</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label for="duration">Убакыт</label>
+                <select id="duration">
+                    <option value="0.5s">0.5 секунд</option>
+                    <option value="1s" selected>1 секунд</option>
+                    <option value="2s">2 секунд</option>
+                    <option value="3s">3 секунд</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label for="timing">Timing Function</label>
+                <select id="timing">
+                    <option value="ease">ease</option>
+                    <option value="linear">linear</option>
+                    <option value="ease-in">ease-in</option>
+                    <option value="ease-out">ease-out</option>
+                    <option value="ease-in-out">ease-in-out</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label for="iteration">Кайталануу</label>
+                <select id="iteration">
+                    <option value="1">1 жолу</option>
+                    <option value="3">3 жолу</option>
+                    <option value="infinite" selected>Чексиз</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label for="direction">Багыты</label>
+                <select id="direction">
+                    <option value="normal">normal</option>
+                    <option value="reverse">reverse</option>
+                    <option value="alternate">alternate</option>
+                    <option value="alternate-reverse">alternate-reverse</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label for="delay">Кечигүү</label>
+                <select id="delay">
+                    <option value="0s">0 секунд</option>
+                    <option value="0.5s">0.5 секунд</option>
+                    <option value="1s">1 секунд</option>
+                    <option value="2s">2 секунд</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="animation-playground">
+            <div class="playground-box" id="playBox">CSS</div>
+        </div>
+
+        <div class="play-buttons">
+            <button class="action-btn" id="play">▶ Анимацияны иштетүү</button>
+            <button class="action-btn" id="stop">■ Токтотуу</button>
+            <button class="action-btn" id="reset">↺ Баштапкы абал</button>
+        </div>
+
+        <div class="demo-code" id="demoCode"></div>
+
+    </div>
+</section>
+
+<!-- 08 REAL USAGE -->
+
+<section class="section">
+    <span class="section-label">08 — REAL WORLD EXAMPLES</span>
+    <h2>Анимация кайсы жерде колдонулат?</h2>
+
+    <p class="section-intro">
+        CSS анимация веб-сайттын ар кандай бөлүктөрүндө
+        колдонулат. Анын максаты — колдонуучуга интерфейстин
+        өзгөрүшүн түшүнүктүү жана жагымдуу көрсөтүү.
+    </p>
+
+    <div class="grid">
+
+        <div class="box">
+            <div class="box-icon">⌁</div>
+            <h3>Loading Animation</h3>
+            <p>Сайт маалымат жүктөп жатканда кыймылдуу индикатор.</p>
+            <div class="animation-stage" style="margin-top:15px;">
+                <div class="motion-box rotate-animation" style="width:38px;height:38px;border-radius:50%;border:5px solid #f5bfd3;border-top-color:#ca5681;background:transparent;color:transparent;"></div>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-icon">↗</div>
+            <h3>Hover Effects</h3>
+            <p>Чычканды элементке алып келгенде анын көрүнүшүн өзгөртүү.</p>
+            <div class="hover-demo" style="margin-top:15px;">
+                <button class="hover-button">Hover me</button>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-icon">◉</div>
+            <h3>Notifications</h3>
+            <p>Жаңы билдирүү келгенде визуалдык көңүл буруу эффекти.</p>
+            <div class="animation-stage" style="margin-top:15px;">
+                <div class="motion-box pulse-animation" style="border-radius:50%;width:35px;height:35px;font-size:12px;">1</div>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-icon">✦</div>
+            <h3>Page Transitions</h3>
+            <p>Бөлүмдөрдүн же элементтердин пайда болушун жумшартуу.</p>
+            <div class="animation-stage" style="margin-top:15px;">
+                <div class="motion-box slide-animation">→</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- 09 PERFORMANCE -->
+
+<section class="section">
+    <span class="section-label">09 — BEST PRACTICES</span>
+    <h2>Анимацияны туура колдонуу</h2>
+
+    <p class="section-intro">
+        Жакшы анимация жөн гана кооз болбостон,
+        сайттын иштешине жана колдонуучунун тажрыйбасына
+        терс таасир тийгизбеши керек.
+    </p>
+
+    <div class="grid">
+        <div class="box">
+            <h3>✓ Жөнөкөйлүк</h3>
+            <p>Ашыкча жана керексиз кыймылдарды колдонбо.</p>
+        </div>
+
+        <div class="box">
+            <h3>✓ Ылдамдык</h3>
+            <p>Колдонуучу үчүн өтө жай же өтө тез анимация жасаба.</p>
+        </div>
+
+        <div class="box">
+            <h3>✓ Performance</h3>
+            <p>Мүмкүн болушунча transform жана opacity касиеттерин колдон.</p>
+        </div>
+
+        <div class="box">
+            <h3>✓ Accessibility</h3>
+            <p>Кыймылды азайтууну каалаган колдонуучулар үчүн prefers-reduced-motion шартын эске ал.</p>
+        </div>
+    </div>
+
+    <div class="code">
+        <span class="comment">/* Кыймылды азайтуу жөндөөсү */</span><br>
+        <span class="purple">@media</span> (prefers-reduced-motion: reduce) {<br>
+        &nbsp;&nbsp;*, *::before, *::after {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;animation-duration: 0.01ms !important;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;animation-iteration-count: 1 !important;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;scroll-behavior: auto !important;<br>
+        &nbsp;&nbsp;}<br>
+        }
+    </div>
+</section>
+
+<!-- 10 SUMMARY -->
+
+<section class="section">
+    <span class="section-label">10 — SUMMARY</span>
+    <h2>Жыйынтык</h2>
+
+    <div class="box">
+        <h3>Бул темада үйрөнгөндөрүбүз:</h3>
+        <p style="margin-top:15px;">
+            ✓ CSS Animation деген эмне экенин;<br>
+            ✓ Transition аркылуу жумшак өзгөрүүлөрдү;<br>
+            ✓ Transform аркылуу элементтерди өзгөртүүнү;<br>
+            ✓ @keyframes менен анимация түзүүнү;<br>
+            ✓ Animation касиеттерин башкарууну;<br>
+            ✓ Bounce, Rotate, Pulse жана Slide эффекттерин;<br>
+            ✓ Анимациянын ылдамдыгын жана кайталануусун;<br>
+            ✓ Performance жана Accessibility негиздерин.
+        </p>
+    </div>
+
+    <div style="margin-top:30px;padding:30px;background:#fce9f0;border-radius:18px;">
+        <span class="section-label">NEXT STEP</span>
+        <h2 style="font-size:22px;margin-top:10px;">
+            CSS Custom Properties
+        </h2>
+        <p style="font-size:13px;color:#8f8189;">
+            Кийинки темада CSS өзгөрмөлөрүн түзүүнү,
+            аларды башкарууну жана дизайн системасын
+            жөнөкөйлөтүүнү үйрөнөбүз.
+        </p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="logo">CSS<span>.</span>LAB</div>
+    <p>03 / 07 — CSS АНИМАЦИЯЛАР</p>
+</footer>
+
+<script>
+const playBox = document.getElementById("playBox");
+
+const animationType = document.getElementById("animationType");
+const duration = document.getElementById("duration");
+const timing = document.getElementById("timing");
+const iteration = document.getElementById("iteration");
+const direction = document.getElementById("direction");
+const delay = document.getElementById("delay");
+
+const demoCode = document.getElementById("demoCode");
+
+const animations = {
+    bounce: "bounce",
+    rotate: "rotate",
+    pulse: "pulse",
+    slide: "slide",
+    color: "colorChange"
+};
+
+function updateCode() {
+    demoCode.textContent =
+`.box {
+    animation-name: ${animations[animationType.value]};
+    animation-duration: ${duration.value};
+    animation-timing-function: ${timing.value};
+    animation-iteration-count: ${iteration.value};
+    animation-direction: ${direction.value};
+    animation-delay: ${delay.value};
+}`;
+}
+
+function playAnimation() {
+
+    playBox.style.animation = "none";
+
+    // Браузерге эски анимацияны өчүрүүгө убакыт берүү
+    void playBox.offsetWidth;
+
+    playBox.style.animation = `
+        ${animations[animationType.value]}
+        ${duration.value}
+        ${timing.value}
+        ${delay.value}
+        ${iteration.value}
+        ${direction.value}
+    `;
+
+    updateCode();
+}
+
+function stopAnimation() {
+    playBox.style.animationPlayState = "paused";
+}
+
+function resetAnimation() {
+    playBox.style.animation = "none";
+    playBox.style.transform = "none";
+    playBox.style.opacity = "1";
+    playBox.style.background = "var(--accent)";
+    playBox.textContent = "CSS";
+
+    updateCode();
+}
+
+[
+    animationType,
+    duration,
+    timing,
+    iteration,
+    direction,
+    delay
+].forEach(control => {
+    control.addEventListener("change", () => {
+        updateCode();
+        playAnimation();
+    });
+});
+
+document.getElementById("play").addEventListener("click", playAnimation);
+document.getElementById("stop").addEventListener("click", stopAnimation);
+document.getElementById("reset").addEventListener("click", resetAnimation);
+
+updateCode();
+playAnimation();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1085 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flexbox Layout — CSS.LAB</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #f8f7f5;
+    --surface: #ffffff;
+    --text: #292823;
+    --muted: #929087;
+    --accent: #e9955e;
+    --accent-dark: #cf7841;
+    --accent-light: #fff0e5;
+    --border: #eeeae5;
+    --radius: 20px;
+    --shadow: 0 8px 30px rgba(65,45,25,.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* HEADER */
+
+header {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255,255,255,.92);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.back {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.back:hover {
+    color: var(--accent-dark);
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg,#fff0e5,#fff8f2 65%,#ffffff);
+    padding: 85px 8%;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border: 1px solid rgba(233,149,94,.2);
+    border-radius: 50%;
+    right: 5%;
+    top: -140px;
+    box-shadow: 0 0 0 45px rgba(233,149,94,.04),
+                0 0 0 90px rgba(233,149,94,.035);
+}
+
+.hero-content {
+    max-width: 1100px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.label {
+    color: var(--accent-dark);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(42px,6vw,72px);
+    letter-spacing: -4px;
+    line-height: 1.1;
+    margin: 23px 0;
+}
+
+.hero h1 span {
+    color: var(--accent-dark);
+}
+
+.hero p {
+    max-width: 610px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #888176;
+}
+
+.hero-info {
+    display: flex;
+    gap: 35px;
+    margin-top: 35px;
+}
+
+.info-item {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.info-item strong {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* MAIN */
+
+main {
+    max-width: 1100px;
+    padding: 65px 25px;
+    margin: auto;
+}
+
+.section {
+    margin-bottom: 70px;
+    scroll-margin-top: 100px;
+}
+
+.section-label {
+    color: var(--accent-dark);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section h2 {
+    font-size: 29px;
+    letter-spacing: -1px;
+    margin: 10px 0 15px;
+}
+
+.section-intro {
+    max-width: 700px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+}
+
+.box h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.box p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.box-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+/* CODE */
+
+.code {
+    background: #292923;
+    color: #e9e8df;
+    padding: 23px;
+    border-radius: 15px;
+    margin-top: 20px;
+    overflow-x: auto;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.purple { color: #ffbd91; }
+.green { color: #a6e5bd; }
+.yellow { color: #f4d88d; }
+.comment { color: #92928b; }
+
+/* LAYOUT DIAGRAM */
+
+.diagram {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    margin-top: 25px;
+    box-shadow: var(--shadow);
+}
+
+.diagram-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.layout-demo {
+    border: 2px dashed #e8a77c;
+    background: #fff8f2;
+    padding: 12px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.layout-header {
+    height: 45px;
+    background: #e9955e;
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.layout-middle {
+    display: flex;
+    gap: 10px;
+    min-height: 150px;
+}
+
+.layout-sidebar {
+    flex: 0 0 25%;
+    background: #f5b98e;
+    color: #704426;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.layout-content {
+    flex: 1;
+    background: #ffe2cb;
+    color: #704426;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.layout-footer {
+    height: 40px;
+    background: #e9955e;
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* PROPERTY */
+
+.property {
+    display: flex;
+    gap: 20px;
+    padding: 21px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.property:last-child {
+    border: none;
+}
+
+.property-name {
+    flex: 0 0 190px;
+    font: 700 13px Consolas,monospace;
+    color: var(--accent-dark);
+}
+
+.property-description {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* PLAYGROUND */
+
+.playground {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-top: 25px;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.control label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.control select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fffaf6;
+    color: var(--text);
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+}
+
+.control select:focus {
+    border-color: var(--accent);
+}
+
+.demo {
+    min-height: 230px;
+    border: 2px dashed #e8b18e;
+    border-radius: 14px;
+    background: #fff9f4;
+    display: flex;
+    gap: 12px;
+    padding: 15px;
+    transition: .3s;
+}
+
+.demo-item {
+    min-width: 55px;
+    min-height: 55px;
+    flex: 0 1 100px;
+    background: var(--accent);
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.demo-item:nth-child(2) {
+    background: #d77c49;
+}
+
+.demo-item:nth-child(3) {
+    background: #b96236;
+}
+
+.demo-code {
+    background: #292923;
+    color: #e9e8df;
+    padding: 18px;
+    margin-top: 18px;
+    border-radius: 12px;
+    font: 12px/2 Consolas,monospace;
+    overflow-x: auto;
+}
+
+.reset {
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    border: none;
+    border-radius: 9px;
+    padding: 10px 17px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 15px;
+    font-family: inherit;
+    transition: .2s;
+}
+
+.reset:hover {
+    background: var(--accent-dark);
+    color: white;
+}
+
+/* EXAMPLES */
+
+.example {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.example h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.example p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.example-preview {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 90px;
+    background: #fff7f0;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.example-preview span {
+    background: #e9955e;
+    color: white;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-size: 11px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #292923;
+    color: white;
+    padding: 35px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer p {
+    color: #b6b3a9;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:650px) {
+    header {
+        padding: 0 20px;
+    }
+
+    .hero {
+        padding: 65px 25px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    main {
+        padding: 45px 18px;
+    }
+
+    .grid,
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .property {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .property-name {
+        flex: auto;
+    }
+
+    .hero-info {
+        gap: 18px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CSS<span>.</span>LAB</div>
+    <a href="/index.html" class="back">← Башкы бетке кайтуу</a>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="label">02 / 07 — LAYOUT SYSTEM</span>
+
+        <h1>Flexbox <span>Layout</span></h1>
+
+        <p>
+            Flexbox аркылуу веб-баракчанын толук макеттерин
+            түзүүнү үйрөн. Навигация, карточкалар, каптал
+            панелдер жана башка интерфейс элементтерин
+            туура жайгаштырууну өздөштүр.
+        </p>
+
+        <div class="hero-info">
+            <div class="info-item">
+                <strong>Тема 02</strong>
+                Layout түзүү
+            </div>
+            <div class="info-item">
+                <strong>Окуу деңгээли</strong>
+                Орто деңгээл
+            </div>
+            <div class="info-item">
+                <strong>Практика</strong>
+                Интерактивдүү
+            </div>
+        </div>
+    </div>
+</section>
+
+<main>
+
+<!-- 01 INTRODUCTION -->
+
+<section class="section">
+    <span class="section-label">01 — INTRODUCTION</span>
+    <h2>Flexbox Layout деген эмне?</h2>
+
+    <p class="section-intro">
+        Layout — бул веб-баракчадагы элементтердин жалпы
+        жайгашуу түзүлүшү. Flexbox Layout аркылуу ар кандай
+        бөлүктөрдү бириктирип, иреттүү жана ийкемдүү
+        интерфейстерди түзүүгө болот.
+    </p>
+
+    <div class="grid">
+
+        <div class="box">
+            <div class="box-icon">▤</div>
+            <h3>Page Structure</h3>
+            <p>
+                Баракчанын Header, Main, Sidebar жана Footer
+                бөлүктөрүн туура жайгаштыруу.
+            </p>
+        </div>
+
+        <div class="box">
+            <div class="box-icon">▦</div>
+            <h3>Card Layout</h3>
+            <p>
+                Бир нече карточканы бир катарда же бир нече
+                сапта көрсөтүү.
+            </p>
+        </div>
+
+        <div class="box">
+            <div class="box-icon">⇆</div>
+            <h3>Space Distribution</h3>
+            <p>
+                Бош мейкиндикти бөлүштүрүү жана элементтердин
+                ортосундагы аралыкты башкаруу.
+            </p>
+        </div>
+
+        <div class="box">
+            <div class="box-icon">⌘</div>
+            <h3>Interface Design</h3>
+            <p>
+                Навигация, меню, кнопкалар жана башка
+                интерфейс элементтерин түзүү.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- 02 STRUCTURE -->
+
+<section class="section">
+    <span class="section-label">02 — PAGE STRUCTURE</span>
+    <h2>Веб-баракчанын түзүлүшү</h2>
+
+    <p class="section-intro">
+        Flexbox менен веб-сайттын негизги бөлүктөрүн
+        бириктирүүгө болот. Төмөнкү схема жөнөкөй
+        веб-баракчанын мисалын көрсөтөт.
+    </p>
+
+    <div class="diagram">
+        <div class="diagram-title">Website Layout</div>
+
+        <div class="layout-demo">
+            <div class="layout-header">HEADER / NAVIGATION</div>
+
+            <div class="layout-middle">
+                <div class="layout-sidebar">SIDEBAR</div>
+                <div class="layout-content">MAIN CONTENT</div>
+            </div>
+
+            <div class="layout-footer">FOOTER</div>
+        </div>
+
+        <p style="font-size:12px;color:var(--muted);margin-top:15px;">
+            Бул схема Flexbox аркылуу бир нече бөлүктү
+            кантип бир макетке бириктирүүгө болорун көрсөтөт.
+        </p>
+    </div>
+
+    <div class="code">
+        <span class="comment">/* Негизги HTML түзүлүшү */</span><br>
+        &lt;div class="page"&gt;<br>
+        &nbsp;&nbsp;&lt;header&gt;Header&lt;/header&gt;<br>
+        &nbsp;&nbsp;&lt;div class="content"&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;aside&gt;Sidebar&lt;/aside&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;main&gt;Content&lt;/main&gt;<br>
+        &nbsp;&nbsp;&lt;/div&gt;<br>
+        &nbsp;&nbsp;&lt;footer&gt;Footer&lt;/footer&gt;<br>
+        &lt;/div&gt;
+    </div>
+
+    <div class="code">
+        <span class="comment">/* CSS Layout */</span><br>
+        .page {<br>
+        &nbsp;&nbsp;<span class="purple">display</span>: <span class="green">flex</span>;<br>
+        &nbsp;&nbsp;<span class="purple">flex-direction</span>: <span class="yellow">column</span>;<br>
+        }<br><br>
+
+        .content {<br>
+        &nbsp;&nbsp;<span class="purple">display</span>: <span class="green">flex</span>;<br>
+        &nbsp;&nbsp;<span class="purple">gap</span>: <span class="yellow">20px</span>;<br>
+        }<br><br>
+
+        aside {<br>
+        &nbsp;&nbsp;<span class="purple">flex</span>: <span class="yellow">0 0 250px</span>;<br>
+        }<br><br>
+
+        main {<br>
+        &nbsp;&nbsp;<span class="purple">flex</span>: <span class="yellow">1</span>;<br>
+        }
+    </div>
+</section>
+
+<!-- 03 FLEX -->
+
+<section class="section">
+    <span class="section-label">03 — FLEX ITEM SIZING</span>
+    <h2>flex: 1 жана flex: 0 0 ...</h2>
+
+    <p class="section-intro">
+        Flexbox Layout түзүүдө элементтердин канча орун
+        ээлерин башкаруу маанилүү. Бул үчүн flex касиети
+        колдонулат.
+    </p>
+
+    <div class="grid">
+
+        <div class="box">
+            <div class="box-icon">1</div>
+            <h3>flex: 1;</h3>
+            <p>
+                Элемент бош мейкиндикти ээлөөгө мүмкүндүк алат.
+                Бир нече элемент flex: 1 болсо, бош орунду
+                тең бөлүшө алышат.
+            </p>
+        </div>
+
+        <div class="box">
+            <div class="box-icon">▣</div>
+            <h3>flex: 0 0 250px;</h3>
+            <p>
+                Элементтин өлчөмү туруктуу болот.
+                Мисалы, Sidebar үчүн 250px туурасын сактоого болот.
+            </p>
+        </div>
+
+        <div class="box">
+            <div class="box-icon">↔</div>
+            <h3>flex-grow</h3>
+            <p>
+                Бош орун калган учурда элементтин канчалык
+                чоңоюшун аныктайт.
+            </p>
+        </div>
+
+        <div class="box">
+            <div class="box-icon">↕</div>
+            <h3>flex-shrink</h3>
+            <p>
+                Орун жетишсиз болгондо элементтин канчалык
+                кичирейишин башкарат.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="code">
+        .sidebar {<br>
+        &nbsp;&nbsp;flex: <span class="yellow">0 0 250px</span>;<br>
+        }<br><br>
+
+        .main-content {<br>
+        &nbsp;&nbsp;flex: <span class="yellow">1</span>;<br>
+        }
+    </div>
+</section>
+
+<!-- 04 WRAP -->
+
+<section class="section">
+    <span class="section-label">04 — MULTI-LINE LAYOUT</span>
+    <h2>flex-wrap жана карточкалар</h2>
+
+    <p class="section-intro">
+        Эгер элементтер бир катарга батпай калса,
+        flex-wrap: wrap; аларды кийинки сапка өткөрүүгө
+        мүмкүндүк берет. Бул карточкалардын макетин
+        түзүүдө абдан пайдалуу.
+    </p>
+
+    <div class="diagram">
+        <div class="diagram-title">Карточкалардын жайгашуусу</div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;background:#fff8f2;padding:15px;border-radius:12px;">
+            <div style="flex:1 1 130px;min-height:75px;background:#e9955e;border-radius:9px;color:white;display:grid;place-items:center;font-size:12px;">CARD 01</div>
+            <div style="flex:1 1 130px;min-height:75px;background:#d77c49;border-radius:9px;color:white;display:grid;place-items:center;font-size:12px;">CARD 02</div>
+            <div style="flex:1 1 130px;min-height:75px;background:#b96236;border-radius:9px;color:white;display:grid;place-items:center;font-size:12px;">CARD 03</div>
+            <div style="flex:1 1 130px;min-height:75px;background:#e9955e;border-radius:9px;color:white;display:grid;place-items:center;font-size:12px;">CARD 04</div>
+        </div>
+    </div>
+
+    <div class="code">
+        .cards {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;flex-wrap: wrap;<br>
+        &nbsp;&nbsp;gap: 15px;<br>
+        }<br><br>
+
+        .card {<br>
+        &nbsp;&nbsp;flex: 1 1 200px;<br>
+        }
+    </div>
+</section>
+
+<!-- 05 GAP -->
+
+<section class="section">
+    <span class="section-label">05 — SPACING</span>
+    <h2>Gap аркылуу аралыкты башкаруу</h2>
+
+    <p class="section-intro">
+        Gap — элементтердин ортосундагы бош мейкиндикти
+        белгилөөчү касиет. Ар бир элементке өзүнчө margin
+        берүүнүн ордуна контейнерге gap жазса болот.
+    </p>
+
+    <div class="grid">
+        <div class="box">
+            <h3>gap: 10px;</h3>
+            <div class="example-preview" style="gap:10px;">
+                <span>01</span><span>02</span><span>03</span>
+            </div>
+        </div>
+
+        <div class="box">
+            <h3>gap: 25px;</h3>
+            <div class="example-preview" style="gap:25px;">
+                <span>01</span><span>02</span><span>03</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="code">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;gap: 20px;<br>
+        }
+    </div>
+</section>
+
+<!-- 06 INTERACTIVE -->
+
+<section class="section" id="practice">
+    <span class="section-label">06 — INTERACTIVE PLAYGROUND</span>
+    <h2>Өзүңдүн Layout макетиңди түз!</h2>
+
+    <p class="section-intro">
+        Ар кандай параметрлерди тандап, элементтердин
+        кандай өзгөрөрүн байка. Бул жерде сен Flexbox
+        Layout системасын өзүң башкарып көрөсүң.
+    </p>
+
+    <div class="playground">
+
+        <div class="controls">
+
+            <div class="control">
+                <label for="direction">Flex Direction</label>
+                <select id="direction">
+                    <option value="row">row</option>
+                    <option value="column">column</option>
+                    <option value="row-reverse">row-reverse</option>
+                    <option value="column-reverse">column-reverse</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label for="justify">Justify Content</label>
+                <select id="justify">
+                    <option value="flex-start">flex-start</option>
+                    <option value="center">center</option>
+                    <option value="flex-end">flex-end</option>
+                    <option value="space-between">space-between</option>
+                    <option value="space-around">space-around</option>
+                    <option value="space-evenly">space-evenly</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label for="align">Align Items</label>
+                <select id="align">
+                    <option value="center">center</option>
+                    <option value="flex-start">flex-start</option>
+                    <option value="flex-end">flex-end</option>
+                    <option value="stretch">stretch</option>
+                    <option value="baseline">baseline</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label for="wrap">Flex Wrap</label>
+                <select id="wrap">
+                    <option value="nowrap">nowrap</option>
+                    <option value="wrap">wrap</option>
+                    <option value="wrap-reverse">wrap-reverse</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label for="gap">Gap</label>
+                <select id="gap">
+                    <option value="10px">10px</option>
+                    <option value="20px">20px</option>
+                    <option value="30px">30px</option>
+                    <option value="40px">40px</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label for="sizing">Item өлчөмү</label>
+                <select id="sizing">
+                    <option value="1">flex: 1</option>
+                    <option value="0 0 100px">100px туруктуу</option>
+                    <option value="0 0 160px">160px туруктуу</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="demo" id="demo">
+            <div class="demo-item">01</div>
+            <div class="demo-item">02</div>
+            <div class="demo-item">03</div>
+        </div>
+
+        <div class="demo-code" id="demoCode"></div>
+
+        <button class="reset" id="reset">
+            ↺ Баштапкы абалга кайтаруу
+        </button>
+
+    </div>
+</section>
+
+<!-- 07 REAL EXAMPLES -->
+
+<section class="section">
+    <span class="section-label">07 — REAL WORLD EXAMPLES</span>
+    <h2>Практикада колдонулушу</h2>
+
+    <p class="section-intro">
+        Flexbox Layout заманбап веб-сайттардын
+        көптөгөн бөлүктөрүндө кездешет.
+    </p>
+
+    <div class="example">
+        <h3>01. Header жана Navigation</h3>
+        <p>Логотипти солго, навигацияны оңго жайгаштыруу.</p>
+
+        <div class="example-preview" style="justify-content:space-between;">
+            <span>MY WEBSITE</span>
+            <div style="display:flex;gap:7px;">
+                <span>Home</span>
+                <span>About</span>
+                <span>Contact</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="example">
+        <h3>02. Sidebar + Main Content</h3>
+        <p>Сол жакта меню, оң жакта негизги маалымат.</p>
+
+        <div class="example-preview">
+            <span style="flex:0 0 30%;">SIDEBAR</span>
+            <span style="flex:1;">MAIN CONTENT</span>
+        </div>
+    </div>
+
+    <div class="example">
+        <h3>03. Product Cards</h3>
+        <p>Бир нече товар карточкасын катарга жайгаштыруу.</p>
+
+        <div class="example-preview" style="flex-wrap:wrap;">
+            <span style="flex:1 1 90px;">Product 1</span>
+            <span style="flex:1 1 90px;">Product 2</span>
+            <span style="flex:1 1 90px;">Product 3</span>
+        </div>
+    </div>
+</section>
+
+<!-- 08 SUMMARY -->
+
+<section class="section">
+    <span class="section-label">08 — SUMMARY</span>
+    <h2>Жыйынтык</h2>
+
+    <div class="box">
+        <h3>Бул темада үйрөнгөндөрүбүз:</h3>
+
+        <p style="margin-top:15px;">
+            ✓ Веб-баракчанын Layout түзүлүшүн;<br>
+            ✓ Header, Sidebar, Main жана Footer бөлүктөрүн;<br>
+            ✓ flex: 1 жана flex: 0 0 ... касиеттерин;<br>
+            ✓ flex-grow жана flex-shrink түшүнүктөрүн;<br>
+            ✓ flex-wrap аркылуу көп саптуу макеттерди;<br>
+            ✓ gap аркылуу аралыкты башкарууну;<br>
+            ✓ Чыныгы веб-интерфейстерди Flexbox менен түзүүнү.
+        </p>
+    </div>
+
+    <div style="margin-top:30px;padding:30px;background:#fff0e5;border-radius:18px;">
+        <span class="section-label">NEXT STEP</span>
+        <h2 style="font-size:22px;margin-top:10px;">
+            CSS Анимациялар
+        </h2>
+        <p style="font-size:13px;color:#888176;">
+            Кийинки темада CSS аркылуу элементтерге кыймыл,
+            өткөөлдөр жана визуалдык эффекттерди кошууну үйрөнөбүз.
+        </p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="logo">CSS<span>.</span>LAB</div>
+    <p>02 / 07 — FLEXBOX LAYOUT</p>
+</footer>
+
+<script>
+const demo = document.getElementById("demo");
+
+const direction = document.getElementById("direction");
+const justify = document.getElementById("justify");
+const align = document.getElementById("align");
+const wrap = document.getElementById("wrap");
+const gap = document.getElementById("gap");
+const sizing = document.getElementById("sizing");
+const demoCode = document.getElementById("demoCode");
+
+function updateDemo() {
+
+    demo.style.flexDirection = direction.value;
+    demo.style.justifyContent = justify.value;
+    demo.style.alignItems = align.value;
+    demo.style.flexWrap = wrap.value;
+    demo.style.gap = gap.value;
+
+    document.querySelectorAll(".demo-item").forEach(item => {
+        item.style.flex = sizing.value;
+    });
+
+    demoCode.innerHTML = `
+        display: flex;<br>
+        flex-direction: ${direction.value};<br>
+        justify-content: ${justify.value};<br>
+        align-items: ${align.value};<br>
+        flex-wrap: ${wrap.value};<br>
+        gap: ${gap.value};<br>
+        <br>
+        .item { flex: ${sizing.value}; }
+    `;
+}
+
+[
+    direction,
+    justify,
+    align,
+    wrap,
+    gap,
+    sizing
+].forEach(control => {
+    control.addEventListener("change", updateDemo);
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+    direction.value = "row";
+    justify.value = "flex-start";
+    align.value = "center";
+    wrap.value = "nowrap";
+    gap.value = "10px";
+    sizing.value = "1";
+
+    updateDemo();
+});
+
+updateDemo();
+</script>
+
+</body>
+</html>
